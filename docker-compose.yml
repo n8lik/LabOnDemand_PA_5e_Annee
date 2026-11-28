@@ -1,0 +1,50 @@
+services:
+  api:
+    container_name: lod-api
+    build:
+      context: ./API
+    ports:
+      - "8000:8000"
+    env_file: 
+      - ./.env
+    volumes:
+      - ./Saves:/app/Saves
+    networks:
+      - lod-net
+    
+
+  front:
+    build: 
+      context: ./Front
+    container_name: lod-frontend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./.env
+    depends_on:
+      - api
+    networks:
+          - lod-net
+
+  mariadb:
+    container_name: lod-db
+    image: mariadb:11.4
+    env_file:
+      - ./.env
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    networks:
+          - lod-net
+    
+
+volumes:
+  mariadb-data:
+
+networks:
+  lod-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.2.2.0/24
