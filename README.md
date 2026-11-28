@@ -54,17 +54,17 @@ Le nom de domaine et l'adresse IP ont été tous deux choisit avec le service IT
 
 ## Roadmap 2026 - 2027
 ### Création, récupération et paramétrage des images propres
-- [ ] Récupération QCOW2 pour 5 principaux constructeurs (Fortinet, Checkpoint, Palo Alto, Cisco, F5)
+- [X] Récupération QCOW2 pour 5 principaux constructeurs (Fortinet, Checkpoint, Palo Alto, Cisco, F5)
 - [ ] Récupération QCOW2 globale
-- [ ] Paramétrage simple et manuel des appliances
+- [X] Paramétrage simple et manuel des appliances
 - [ ] Récupération des appliances pré-paramétrés
 - [ ] Gestion des licences
 
 ### Fonction principales de gestion GNS3
-- [ ] Création d'une appliance / Réseau
-- [ ] Suppression d'une appliance / Réseau
-- [ ] Link entre deux appliances / Réseaux
-- [ ] Unlink entre deux appliances / Réseaux
+- [X] Création d'une appliance / Réseau
+- [X] Suppression d'une appliance / Réseau
+- [X] Link entre deux appliances / Réseaux
+- [X] Unlink entre deux appliances / Réseaux
 
 ### Automatisation 
 - [ ] Récupération des données principales
@@ -85,10 +85,6 @@ Le nom de domaine et l'adresse IP ont été tous deux choisit avec le service IT
 - [ ] Link du serveur au NAS syno2 entreprise
 - [ ] Hardening général
 
-### 
-- [X] MEP infra de plusieurs machines (Wserver, linux.s, window.s, dont distributions sensibles)
-- [X] Télécharger des APP professionnelles, dont versions vulnérables
- 
 ### Cahier des charges 
 - [ ] Gestion de projet
 - [ ] Description des fonctionnalités
