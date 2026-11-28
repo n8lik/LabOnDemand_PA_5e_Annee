@@ -18,7 +18,7 @@ services:
       context: ./Front
     container_name: lod-frontend
     ports:
-      - "3000:3000"
+      - "5173:5173"
     env_file:
       - ./.env
     depends_on:

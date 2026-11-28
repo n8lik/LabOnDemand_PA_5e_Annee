@@ -1,19 +1,12 @@
-FROM node:22-bookworm-slim AS build
+FROM node:24.22.3 as dev
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
-COPY index.html vite.config.js ./
-COPY src/ src/
-RUN npm run build
 
-FROM node:22-bookworm-slim
-WORKDIR /app
-ENV NODE_ENV=production \
-    HOST=0.0.0.0 \
-    API_ORIGIN=http://api:8000
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
-COPY --from=build /app/dist ./dist
-COPY server.mjs .
+Copy package*.json ./
+
+RUN npm install
+
+COPY . .
+RUN chown -R node:node /app
 USER node
-CMD ["node", "server.mjs"]
+EXPOSE 5173
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
