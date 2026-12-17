@@ -1,4 +1,12 @@
-from ..functions.vms import create_vm_from_template, list_templates, list_vms, delete_vm, link_ports
+from ..functions.vms import (
+    create_vm_from_template,
+    list_templates,
+    list_vms,
+    delete_vm,
+    link_ports,
+    unlink_ports,
+    set_vm_power,
+)
 from ..imports import APIRouter, status
 from ..models import CreateLinkInput, CreateVmInput
 
@@ -33,3 +41,18 @@ def delete_vm_endpoint(node_id: str) -> None:
 @router.post("/vms/link", status_code=201)
 def create_link(payload: CreateLinkInput) -> dict:
     return link_ports(**payload.model_dump())
+
+
+@router.delete("/vms/unlink/{link_id}", status_code=status.HTTP_204_NO_CONTENT)
+def remove_link(link_id: str) -> None:
+    unlink_ports(link_id)
+
+
+@router.post("/vms/start/{node_id}", status_code=status.HTTP_204_NO_CONTENT)
+def start_vm(node_id: str) -> None:
+    set_vm_power(node_id, start=True)
+
+
+@router.post("/vms/stop/{node_id}", status_code=status.HTTP_204_NO_CONTENT)
+def stop_vm(node_id: str) -> None:
+    set_vm_power(node_id, start=False)

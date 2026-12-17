@@ -1,4 +1,5 @@
 from ..imports import environ, requests
+from .projects import ensure_project_open
 
 
 def create_vm_from_template(
@@ -10,6 +11,7 @@ def create_vm_from_template(
 ) -> dict:
     gns3_api_url = environ["GNS3_API"].rstrip("/")
     project_id = environ["GNS3_PROJECT_ID"]
+    ensure_project_open(project_id)
     url = f"{gns3_api_url}/projects/{project_id}/templates/{template_id}"
 
     response = requests.post(
@@ -39,6 +41,7 @@ def list_templates() -> list[dict[str, str]]:
 def list_vms() -> list[dict]:
     gns3_api_url = environ["GNS3_API"].rstrip("/")
     project_id = environ["GNS3_PROJECT_ID"]
+    ensure_project_open(project_id)
 
     response = requests.get(
         f"{gns3_api_url}/projects/{project_id}/nodes",
@@ -60,6 +63,7 @@ def list_vms() -> list[dict]:
 def delete_vm(node_id: str) -> None:
     gns3_api_url = environ["GNS3_API"].rstrip("/")
     project_id = environ["GNS3_PROJECT_ID"]
+    ensure_project_open(project_id)
 
     response = requests.delete(
         f"{gns3_api_url}/projects/{project_id}/nodes/{node_id}",
@@ -71,6 +75,7 @@ def delete_vm(node_id: str) -> None:
 def link_ports(source: dict, destination: dict) -> dict:
     gns3_api_url = environ["GNS3_API"].rstrip("/")
     project_id = environ["GNS3_PROJECT_ID"]
+    ensure_project_open(project_id)
 
     response = requests.post(
         f"{gns3_api_url}/projects/{project_id}/links",
@@ -79,3 +84,33 @@ def link_ports(source: dict, destination: dict) -> dict:
     )
     response.raise_for_status()
     return response.json()
+
+
+def unlink_ports(link_id: str) -> None:
+    gns3_api_url = environ["GNS3_API"].rstrip("/")
+    project_id = environ["GNS3_PROJECT_ID"]
+    ensure_project_open(project_id)
+
+    response = requests.delete(
+        f"{gns3_api_url}/projects/{project_id}/links/{link_id}",
+        timeout=15,
+    )
+    response.raise_for_status()
+
+
+def set_vm_power(node_id: str, *, start: bool) -> None:
+    gns3_api_url = environ["GNS3_API"].rstrip("/")
+    project_id = environ["GNS3_PROJECT_ID"]
+    ensure_project_open(project_id)
+
+    if start:
+        action = "start"
+    else:
+        action = "stop"
+
+    response = requests.post(
+        f"{gns3_api_url}/projects/{project_id}/nodes/{node_id}/{action}",
+        json={},
+        timeout=30,
+    )
+    response.raise_for_status()
